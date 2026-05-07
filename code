@@ -1,0 +1,28 @@
+!pip install diffusers transformers torch
+
+from transformers import CLIPTextModel, CLIPTokenizer
+from diffusers import StableDiffusionPipeline
+import torch
+from PIL import Image
+from IPython.display import display
+
+# Load the Stable Diffusion pipeline
+model_id = "CompVis/stable-diffusion-v1-4"
+pipe = StableDiffusionPipeline.from_pretrained(model_id, torch_dtype=torch.float16)
+pipe = pipe.to("cuda")
+
+# Function to generate images from text prompt
+def generate_images(prompt, num_images=3):
+    images = [pipe(prompt).images[0] for _ in range(num_images)]
+    return images
+
+# Example usage
+prompt = "Space"
+num_images = 5
+
+# Generate images
+images = generate_images(prompt, num_images)
+
+# Display the generated images
+for img in images:
+    display(img)
